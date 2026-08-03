@@ -32,3 +32,7 @@ The program generates Excel files containing:
 - Leaderboard results
 - Class-based placements
 - Print-ready formatting for tournament use
+
+## Result from tournament 2026
+The results for the 2026 tournament is in the result folder.
+All information is publicly available on BowlingRes' tournament page for this trournament
