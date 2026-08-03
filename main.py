@@ -3,7 +3,6 @@ import sys
 from services import *
 
 #TODO: Change some of the var names to english
-#TODO: Add a README
 
 def main():
     settings = load_settings()
