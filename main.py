@@ -13,20 +13,21 @@ def main():
     # Read tables from website
     tables = get_all_tables(url)
     print(f"Found {len(tables)} tables\n")
-
     table_herrer = fjern_uf(tables[0])
     table_damer = fjern_uf(tables[1])
     table_junior = fjern_uf(tables[2])
 
-    table_earlybird_herrer = pd.read_excel("Data/earlybird_herrer.xlsx")
-    table_earlybird_herrer = add_klubb_to_navn(table_earlybird_herrer)
+    table_earlybird_herrer = pd.read_excel(EARLYBIRD_HERRER_FILEPATH)
+    table_earlybird_herrer = add_klubb_to_navn(table_earlybird_herrer) #TODO: Denne kan fjernes når vi eventuelt henter earlybird gjennom skriptet
     table_earlybird_herrer = fjern_uf(table_earlybird_herrer)
-    table_earlybird_damer = pd.read_excel("Data/earlybird_damer.xlsx")
+
+    table_earlybird_damer = pd.read_excel(EARLYBIRD_DAMER_FILEPATH)
     table_earlybird_damer = add_klubb_to_navn(table_earlybird_damer)
     table_earlybird_damer = fjern_uf(table_earlybird_damer)
 
     earlybird_tables = [table_earlybird_herrer,table_earlybird_damer]
 
+    # Finding all the top players in each category
     alle_vinnere = []
 
     top_herrer = get_top(table_herrer,alle_vinnere,KLASSE_STRINGS[0])
@@ -36,10 +37,10 @@ def main():
     top_veteran_damer =  get_top(table_damer,alle_vinnere,KLASSE_STRINGS[3])
     top_U23_herrer =  get_top(table_herrer,alle_vinnere,KLASSE_STRINGS[4])
     top_U23_damer =  get_top(table_damer,alle_vinnere,KLASSE_STRINGS[5])
-
     top_earlybird_herrer = get_top(table_earlybird_herrer,alle_vinnere,KLASSE_STRINGS[6])
     top_earlybird_damer = get_top(table_earlybird_damer,alle_vinnere,KLASSE_STRINGS[7])
 
+    # Printing all the top players in each category
     print_loop(top_herrer, table_herrer,f"Herrer Top: {TOP_HERRER}")
     print_loop(top_damer,table_damer,f"Damer Top: {TOP_DAMER}")
     print_loop(top_veteran_herrer, table_herrer,f"Veteran Herrer Top: {VETERAN_HERRER}")
@@ -49,12 +50,13 @@ def main():
     print_loop(top_earlybird_herrer,table_earlybird_herrer,f"Earlybird Herrer Top: {EARLYBIRD_HERRER}")
     print_loop(top_earlybird_damer,table_earlybird_damer,f"Earlybird Damer Top: {EARLYBIRD_DAMER}")
 
+    # Save all top players in a file
     processed_tables = [top_herrer,top_damer,top_veteran_herrer,top_veteran_damer,top_U23_herrer,top_U23_damer,top_earlybird_herrer,top_earlybird_damer]
     file_types = ["excel","word","pdf"]
 
-    save_tables(tables,processed_tables[:2],earlybird_tables,"Resultat/finalister_herrer_damer")
-    save_tables(tables,processed_tables[2:],earlybird_tables,"Resultat/finalister_veteran_u23_earlybird",2)
-    save_tables(tables,processed_tables,earlybird_tables,"Resultat/finalister_full_liste")
+    save_tables(tables,processed_tables[:2],earlybird_tables,RESULTAT_FINALISTER_DAMER_HERRER) # Saves the two first categories in a single file
+    save_tables(tables,processed_tables[2:],earlybird_tables,RESULTAT_FINALISTER_16DELS_FINALISTER,2) # Saves the rest of the categories in a different file
+    save_tables(tables,processed_tables,earlybird_tables,RESULTAT_FINALISTER_FULL_LISTE) # Saves all categories in a single file
 
 if __name__=="__main__":
     main()

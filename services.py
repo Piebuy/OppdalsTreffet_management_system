@@ -4,15 +4,17 @@ from docx import Document
 from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer
 from reportlab.lib.styles import getSampleStyleSheet
 
-#TODO: Clean navn funksjon
 #TODO: Earlybird hopper over puljesummering fordi vi ikke har puljedata
 #      Skulle det være slik at vi har det må vi endre den sjekken i get_top() funksjonen if "earlybird" in klasse
+#TODO: Columnnames should probably be retrieved dynamically
+#TODO: function filter_non_winners and the 16/dels finalist get_top_... function both filter the same way
+#TODO: Formate tables and columnwidth in excel saving function
 
 def get_all_tables(url: str) -> list[pd.DataFrame]:
+    """Get all tables from a specific url"""
     try:
         return pd.read_html(url)
     except ValueError:
-        # No tables found
         return []
     except Exception as exc:
         raise RuntimeError(f"Failed to retrieve tables from {url}") from exc
@@ -26,7 +28,11 @@ def get_top_herrer(lst: pd.DataFrame) -> list:
 def get_top_damer(lst: pd.DataFrame) -> list:
     return (lst.drop_duplicates(subset="Navn").head(TOP_DAMER)["Navn"].tolist())
 
-def get_top_veteran_herrer(lst, alle_vinnere):
+def get_top_veteran_herrer(lst: pd.DataFrame, alle_vinnere: list) -> list:
+    """Filters a list of participants to include only male players in the retired and veteran category,
+        who did not already reach the final day in the tournament
+    """
+
     filtered_df = lst[
         lst["Kl"].str.lower().str.contains("-v|-p", na=False)
         & ~lst["Navn"].isin(alle_vinnere)
@@ -43,7 +49,10 @@ def get_top_veteran_herrer(lst, alle_vinnere):
 
     return nye_vinnere
 
-def get_top_veteran_damer(lst, alle_vinnere):
+def get_top_veteran_damer(lst: pd.DataFrame, alle_vinnere: list) -> list:
+    """Filters a list of participants to include only female players in the retired and veteran category,
+            who did not already reach the final day in the tournament
+        """
     filtered_df = lst[
             lst["Kl"].str.lower().str.contains("-v|-p", na=False)
             & ~lst["Navn"].isin(alle_vinnere)
@@ -60,7 +69,10 @@ def get_top_veteran_damer(lst, alle_vinnere):
 
     return nye_vinnere
 
-def get_top_U23_herrer(lst, alle_vinnere):
+def get_top_U23_herrer(lst: pd.DataFrame, alle_vinnere: list) -> list:
+    """Filters a list of participants to include only male players in the under 23 years old category,
+        who did not already reach the final day in the tournament
+    """
     filtered_df = lst[
                 lst["Kl"].str.lower().str.contains("u23", na=False)
                 & ~lst["Navn"].isin(alle_vinnere)
@@ -77,7 +89,10 @@ def get_top_U23_herrer(lst, alle_vinnere):
 
     return nye_vinnere
 
-def get_top_U23_damer(lst, alle_vinnere):
+def get_top_U23_damer(lst: pd.DataFrame, alle_vinnere: list) -> list:
+    """Filters a list of participants to include only female players in the under 23 years old category,
+        who did not already reach the final day in the tournament
+    """
     filtered_df = lst[
                 lst["Kl"].str.lower().str.contains("u23", na=False)
                 & ~lst["Navn"].isin(alle_vinnere)
@@ -94,7 +109,8 @@ def get_top_U23_damer(lst, alle_vinnere):
 
     return nye_vinnere
 
-def print_loop(lst, full_table, klasse):
+def print_loop(lst: list, full_table: pd.DataFrame, klasse: str):
+    """Prints all players that are in the final day of the tournament in each category"""
     rows = []
 
     for navn in lst:
@@ -104,7 +120,7 @@ def print_loop(lst, full_table, klasse):
             continue
 
         row = matches.iloc[0]
-        clean_name = row["Navn"].replace(row["Klubb"], "").strip()
+        clean_name = row["Navn"].replace(row["Klubb"], "").strip() # "Klubb" str is also attached to "Navn" String so we remove it from the "Navn" 
 
         rows.append([clean_name, row["Klubb"], row["Total"]])
 
@@ -135,13 +151,9 @@ def print_loop(lst, full_table, klasse):
         )
     print()
 
-def _tiebreakers():
-    pass
+def filter_non_winners(lst: pd.DataFrame, alle_vinnere: list, klasse: str) -> pd.DataFrame:
+    """Filters a dataframe based on category and are participants who have not reached the final day already"""
 
-def _clean_names():
-    pass
-
-def filter_non_winners(lst, alle_vinnere, klasse) -> pd.DataFrame:
     match klasse:
         case "veteran_herrer":
             result = "-v|-p"
@@ -162,7 +174,9 @@ def filter_non_winners(lst, alle_vinnere, klasse) -> pd.DataFrame:
         lst["Kl"].str.lower().str.contains(result, na=False)
         & ~lst["Navn"].isin(alle_vinnere)
     ] 
-def get_top_klasse(klasse):
+
+def get_top_klasse(klasse: str) -> int:
+    """Takes a category and returns the top player integer from the settings"""
     match klasse:
         case "herrer":
             return TOP_HERRER
@@ -184,20 +198,29 @@ def get_top_klasse(klasse):
             return 0
 
 def add_klubb_to_navn(df: pd.DataFrame) -> pd.DataFrame:
+    """This function adds the "Klubb" str to the "Navn" Str, because we have a manual earlybird files,
+        this function can probably be removed after we get earlybirds with scripts"""
     df = df.copy()
     df["Navn"] = df["Navn"].astype(str) + df["Klubb"].astype(str)
     return df
-def fjern_uf(lst):
+
+def fjern_uf(lst: pd.DataFrame) -> pd.DataFrame:
+    """Removes participants that are not going to play in the final day (they are labeled with '(UF)' in their name in the tables)"""
     df = lst[~lst["Navn"].str.contains(r"\(uf\)", case=False,na=False)]
     return df
 
-def get_top(raw_lst: pd.DataFrame, alle_vinnere,klasse) -> list:
+def get_top(raw_lst: pd.DataFrame, alle_vinnere: list,klasse: str) -> list:
+    """Takes a dataframe of players and finding the players that have not reached the final day of the tournamet but are elligible to reach the final day in a different category
+        there are some tiebreaker rules in order: Total sum, total sum without handicap, best 3-game series (no hcp), second best 3-game series (no hcp)
+        also if someone is tied with the cutoffplayer and tiebreakers are equal, they are also added to the list for manuall checking"""
+
+    # "herrer" and "damer" does not need to filter since they are already filtered from the website
     if klasse != "herrer" and klasse != "damer":
         lst = filter_non_winners(raw_lst, alle_vinnere,klasse)
     else:
         lst = raw_lst
-    top_klasse = get_top_klasse(klasse)
-    # Keep one row per player, but keep the first occurrence
+    top_klasse = get_top_klasse(klasse) # Top n people in a category
+
     players = lst.drop_duplicates(subset="Navn", keep="first").copy()
 
     # Calculate score without handicap
@@ -210,13 +233,17 @@ def get_top(raw_lst: pd.DataFrame, alle_vinnere,klasse) -> list:
         .reset_index()
     )
 
-    if "earlybird" in klasse:
+    if "earlybird" in klasse: # This probably can be removed once we get earlybirds with scrip
         sums["Best3_1"] = 0
         sums["Best3_2"] = 0
     else:
         # Add best 3-game scores as columns
         sums["Best3_1"] = sums["Sum"].apply(lambda x: x[0])
-        sums["Best3_2"] = sums["Sum"].apply(lambda x: x[1])
+        try:
+            sums["Best3_2"] = sums["Sum"].apply(lambda x: x[1])
+        except IndexError:
+            sums["Best3_2"] = 0
+            print("Best3_2 Index error. Value set to 0")
 
     players = players.merge(
         sums[["Navn", "Best3_1", "Best3_2"]],
@@ -253,7 +280,9 @@ def get_top(raw_lst: pd.DataFrame, alle_vinnere,klasse) -> list:
 
     return winners["Navn"].tolist()
 
-def save_tables(main_tables, alle_vinnere,earlybird_tables, filename="Finalister",header_index=0,file_types=["excel"]):
+def save_tables(main_tables: list[pd.DataFrame], alle_vinnere: list,earlybird_tables: list[pd.DataFrame], filename: str = "Finalister",header_index: int = 0,file_types: list[str] = ["excel"]):
+    """Saves the winners to a filetype, default excel"""
+
     winners_rows = []
     headers = HEADERS_STRINGS
 
@@ -313,6 +342,9 @@ def save_tables(main_tables, alle_vinnere,earlybird_tables, filename="Finalister
             index=False
         )
 
+        excel_format(f"{filename}.xlsx") #TODO: formating the excelfile
+
+
 
     # -------- Save Word --------
     if "word" in file_types:
@@ -367,3 +399,6 @@ def save_tables(main_tables, alle_vinnere,earlybird_tables, filename="Finalister
         pdf.build(elements)
 
     return winners_df
+
+def excel_format(filename: str): #TODO:
+    pass

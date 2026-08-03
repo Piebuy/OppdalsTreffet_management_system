@@ -1,5 +1,11 @@
 DEFAULT_URL = "https://www.bowlingres.no/turneringer/2026/oppdalstreffet/report/segment/17433/xx3"
 
+EARLYBIRD_HERRER_FILEPATH = "Data/earlybird_herrer.xlsx"
+EARLYBIRD_DAMER_FILEPATH = "Data/earlybird_damer.xlsx"
+RESULTAT_FINALISTER_DAMER_HERRER = "Resultat/finalister_herrer_damer"
+RESULTAT_FINALISTER_16DELS_FINALISTER = "Resultat/finalister_veteran_u23_earlybird"
+RESULTAT_FINALISTER_FULL_LISTE = "Resultat/finalister_full_liste"
+
 KLASSE_STRINGS = ["herrer","damer","veteran_herrer","veteran_damer","u23_herrer","u23_damer","earlybird_herrer","earlybird_damer"]
 
 TOP_HERRER = 16
