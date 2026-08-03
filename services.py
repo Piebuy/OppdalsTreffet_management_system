@@ -4,8 +4,6 @@ from docx import Document
 from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer
 from reportlab.lib.styles import getSampleStyleSheet
 
-#TODO: Earlybird hopper over puljesummering fordi vi ikke har puljedata
-#      Skulle det være slik at vi har det må vi endre den sjekken i get_top() funksjonen if "earlybird" in klasse
 #TODO: Formate tables and columnwidth in excel saving function
 
 def get_all_tables(url: str) -> list[pd.DataFrame]:
@@ -63,17 +61,14 @@ def get_top(raw_lst: pd.DataFrame, alle_vinnere: list,klasse: str) -> list:
         .reset_index()
     )
 
-    if "earlybird" in klasse: # This probably can be removed once we get earlybirds with scrip
-        sums["Best3_1"] = 0
+   
+    # Add best 3-game scores as columns
+    sums["Best3_1"] = sums["Sum"].apply(lambda x: x[0])
+    try:
+        sums["Best3_2"] = sums["Sum"].apply(lambda x: x[1])
+    except IndexError:
         sums["Best3_2"] = 0
-    else:
-        # Add best 3-game scores as columns
-        sums["Best3_1"] = sums["Sum"].apply(lambda x: x[0])
-        try:
-            sums["Best3_2"] = sums["Sum"].apply(lambda x: x[1])
-        except IndexError:
-            sums["Best3_2"] = 0
-            print("Best3_2 Index error. Value set to 0")
+        print("Best3_2 Index error. Value set to 0")
 
     players = players.merge(
         sums[["Navn", "Best3_1", "Best3_2"]],
@@ -150,7 +145,7 @@ def check_headers(table: pd.DataFrame) -> bool:
         print(f"Headers Missing: {missing}")
         print(f"Extra Headers: {extra}")
         return False
-    
+
 def fjern_uf(lst: pd.DataFrame) -> pd.DataFrame:
     """Removes participants that are not going to play in the final day (they are labeled with '(UF)' in their name in the tables)"""
     df = lst[~lst["Navn"].str.contains(r"\(uf\)", case=False,na=False)]

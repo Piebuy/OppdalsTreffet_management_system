@@ -34,6 +34,7 @@ HEADERS_STRINGS = [
 tiebreaker="""
 høyest score uten handicap
 høyeste beste tellende puljestart uten handicap
---"-- nest beste
-hvis alt er likt, visualiser dette på ett eller annet vis
+Nest beste tellende puljestart uten handicap
+
+hvis alt er likt, legg til tiebreakers i listen for manuell sjekking
 """

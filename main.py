@@ -4,13 +4,7 @@ from services import *
 from settings import *
 
 def main():
-    # URL of the webpage
-    #url = url_input()
-    url = "" #TODO: Placeholder for input statement
-
-    if url =="":
-        url = DEFAULT_URL
-
+    url = DEFAULT_URL
     # Read tables from website
     tables = get_all_tables(url)
     print(f"Found {len(tables)} tables\n")
@@ -23,11 +17,9 @@ def main():
         sys.exit()
 
     table_earlybird_herrer = pd.read_excel(EARLYBIRD_HERRER_FILEPATH)
-    table_earlybird_herrer = add_klubb_to_navn(table_earlybird_herrer) #TODO: Denne kan fjernes når vi eventuelt henter earlybird gjennom skriptet
     table_earlybird_herrer = fjern_uf(table_earlybird_herrer)
 
     table_earlybird_damer = pd.read_excel(EARLYBIRD_DAMER_FILEPATH)
-    table_earlybird_damer = add_klubb_to_navn(table_earlybird_damer)
     table_earlybird_damer = fjern_uf(table_earlybird_damer)
 
     earlybird_tables = [table_earlybird_herrer,table_earlybird_damer]
