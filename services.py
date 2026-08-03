@@ -1,10 +1,8 @@
 import pandas as pd
+from openpyxl import load_workbook
+from openpyxl.styles import Font, Border, Side
+from openpyxl.utils import get_column_letter
 from settings import *
-from docx import Document
-from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer
-from reportlab.lib.styles import getSampleStyleSheet
-
-#TODO: Formate tables and columnwidth in excel saving function
 
 def get_all_tables(url: str) -> list[pd.DataFrame]:
     """Get all tables from a specific url"""
@@ -264,61 +262,39 @@ def save_tables(main_tables: list[pd.DataFrame], alle_vinnere: list,earlybird_ta
 
         excel_format(f"{filename}.xlsx") #TODO: formating the excelfile
 
-
-
-    # -------- Save Word --------
-    if "word" in file_types:
-        doc = Document()
-        doc.add_heading("Winners", level=1)
-
-        table = doc.add_table(
-            rows=1,
-            cols=4
-        )
-
-        for i, col in enumerate(winners_df.columns):
-            table.rows[0].cells[i].text = col
-
-        for _, row in winners_df.iterrows():
-            cells = table.add_row().cells
-            for i, value in enumerate(row):
-                cells[i].text = str(value)
-
-        doc.save(f"{filename}.docx")
-
-
-    # -------- Save PDF --------
-    if "pdf" in file_types:
-        pdf = SimpleDocTemplate(
-            f"{filename}.pdf"
-        )
-
-        elements = []
-        styles = getSampleStyleSheet()
-
-        elements.append(
-            Paragraph("Winners", styles["Heading2"])
-        )
-        elements.append(Spacer(1, 12))
-
-        pdf_data = [
-            winners_df.columns.tolist()
-        ] + winners_df.values.tolist()
-
-        pdf_table = Table(pdf_data)
-
-        pdf_table.setStyle(
-            TableStyle([
-                ("GRID", (0, 0), (-1, -1), 0.5, None),
-                ("VALIGN", (0, 0), (-1, -1), "TOP")
-            ])
-        )
-
-        elements.append(pdf_table)
-
-        pdf.build(elements)
-
     return winners_df
 
-def excel_format(filename: str): #TODO:
-    pass
+def excel_format(filepath: str, bold_rows: list[int] = [], border_rows: list[int] = []): 
+    """Formating the excel sheets with bold fonts, bottom borders and column width"""
+    wb = load_workbook(f"{filepath}.xlsx")
+    ws = wb["Sheet1"]
+
+    for row in bold_rows:
+        for cell in ws[row]:
+            cell.font = Font(bold=True)
+
+    bottom_side = Side(border_style="thin", color="000000")
+    bottom_border = Border(bottom=bottom_side)
+
+    for row in border_rows:
+        for cell in ws[row]:
+            cell.border = bottom_border
+
+    # Auto-fit column widths
+    for column in ws.columns:
+        max_length = 0
+        column_letter = get_column_letter(column[0].column) #type: ignore
+
+        for cell in column:
+            if cell.value is not None:
+                max_length = max(max_length, len(str(cell.value)))
+
+        ws.column_dimensions[column_letter].width = max_length + 2
+
+
+    wb.save(f"{filepath}.xlsx")
+
+
+    
+
+    

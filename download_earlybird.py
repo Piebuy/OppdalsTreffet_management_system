@@ -21,5 +21,7 @@ def main():
                     index=False
                 )
 
+    print("Tables saved in the Data folder")
+
 if __name__=="__main__":
     main()

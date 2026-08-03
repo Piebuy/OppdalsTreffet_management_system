@@ -3,6 +3,9 @@ import sys
 from services import *
 from settings import *
 
+#TODO: Change settings from py to yaml or something for reading and writing
+#TODO: Change some of the var names to english
+
 def main():
     url = DEFAULT_URL
     # Read tables from website
@@ -54,6 +57,11 @@ def main():
     save_tables(tables,processed_tables[:2],earlybird_tables,RESULTAT_FINALISTER_DAMER_HERRER) # Saves the two first categories in a single file
     save_tables(tables,processed_tables[2:],earlybird_tables,RESULTAT_FINALISTER_16DELS_FINALISTER,2) # Saves the rest of the categories in a different file
     save_tables(tables,processed_tables,earlybird_tables,RESULTAT_FINALISTER_FULL_LISTE) # Saves all categories in a single file
+
+    # Format the excel files
+    excel_format(RESULTAT_FINALISTER_DAMER_HERRER,BOLD_ROWS_HERRER_DAMER,BORDER_ROWS_HERRER_DAMER)
+    excel_format(RESULTAT_FINALISTER_16DELS_FINALISTER,BOLD_ROWS_16DELS)
+    excel_format(RESULTAT_FINALISTER_FULL_LISTE,BOLD_ROWS_FULL_LIST,BORDER_ROWS_HERRER_DAMER)
 
 if __name__=="__main__":
     main()
