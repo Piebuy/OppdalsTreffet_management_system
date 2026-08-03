@@ -402,3 +402,20 @@ def save_tables(main_tables: list[pd.DataFrame], alle_vinnere: list,earlybird_ta
 
 def excel_format(filename: str): #TODO:
     pass
+
+def check_headers(table: pd.DataFrame) -> bool:
+    """Checking if the tables headers have changed since last time"""
+    
+    expected_headers = HEADER_NAMES
+
+    missing = set(expected_headers) - set(table.columns)
+    extra = set(table.columns) - set(expected_headers)
+
+    if not missing and not extra:
+        print("Headers match.")
+        return True
+    else:
+        print("Headers are not matching, check headers in settings and see if they have changed on the website")
+        print(f"Headers Missing: {missing}")
+        print(f"Extra Headers: {extra}")
+        return False

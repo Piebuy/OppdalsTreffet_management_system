@@ -1,4 +1,5 @@
 import pandas as pd
+import sys
 from services import *
 from settings import *
 
@@ -13,9 +14,13 @@ def main():
     # Read tables from website
     tables = get_all_tables(url)
     print(f"Found {len(tables)} tables\n")
+
     table_herrer = fjern_uf(tables[0])
     table_damer = fjern_uf(tables[1])
-    table_junior = fjern_uf(tables[2])
+    table_junior = fjern_uf(tables[2]) # Not really used since junior cannot reach the final day through the 16-finale
+
+    if not check_headers(table_herrer):
+        sys.exit()
 
     table_earlybird_herrer = pd.read_excel(EARLYBIRD_HERRER_FILEPATH)
     table_earlybird_herrer = add_klubb_to_navn(table_earlybird_herrer) #TODO: Denne kan fjernes når vi eventuelt henter earlybird gjennom skriptet

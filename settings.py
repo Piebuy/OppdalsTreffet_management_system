@@ -7,6 +7,7 @@ RESULTAT_FINALISTER_16DELS_FINALISTER = "Resultat/finalister_veteran_u23_earlybi
 RESULTAT_FINALISTER_FULL_LISTE = "Resultat/finalister_full_liste"
 
 KLASSE_STRINGS = ["herrer","damer","veteran_herrer","veteran_damer","u23_herrer","u23_damer","earlybird_herrer","earlybird_damer"]
+HEADER_NAMES = ["#","Kl","Navn","Klubb","1","2","3","Sum","Snitt","Hcp","Total"]
 
 TOP_HERRER = 16
 TOP_DAMER = 8
