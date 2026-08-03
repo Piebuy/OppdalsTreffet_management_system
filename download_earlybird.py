@@ -26,6 +26,8 @@ def main():
                     index=False
                 )
 
+    excel_format(filepath_herrer)
+    excel_format(filepath_damer)
     print("Tables saved in the Data folder")
 
 if __name__=="__main__":
