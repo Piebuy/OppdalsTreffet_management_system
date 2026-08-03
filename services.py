@@ -1,8 +1,16 @@
+import os
 import pandas as pd
 from openpyxl import load_workbook
 from openpyxl.styles import Font, Border, Side
 from openpyxl.utils import get_column_letter
-from settings import *
+import yaml
+from pathlib import Path
+
+def load_settings(filename="settings.yaml"):
+    """Loads settings from a YAML file"""
+    settings_path = Path(__file__).resolve().parent / filename
+    with settings_path.open("r", encoding="utf-8") as settings_file:
+        return yaml.safe_load(settings_file)
 
 def get_all_tables(url: str) -> list[pd.DataFrame]:
     """Get all tables from a specific url"""
@@ -15,23 +23,26 @@ def get_all_tables(url: str) -> list[pd.DataFrame]:
 
 def get_top_klasse(klasse: str) -> int:
     """Takes a category and returns the top player integer from the settings"""
+
+    settings = load_settings()
+
     match klasse:
         case "herrer":
-            return TOP_HERRER
+            return settings["TOP_HERRER"]
         case "damer":
-            return TOP_DAMER
+            return settings["TOP_DAMER"]
         case "veteran_herrer":
-            return VETERAN_HERRER
+            return settings["VETERAN_HERRER"]
         case "veteran_damer":
-            return VETERAN_DAMER
+            return settings["VETERAN_DAMER"]
         case "u23_herrer":
-            return U23_HERRER
+            return settings["U23_HERRER"]
         case "u23_damer":
-            return U23_DAMER
+            return settings["U23_DAMER"]
         case "earlybird_herrer":
-            return EARLYBIRD_HERRER
+            return settings["EARLYBIRD_HERRER"]
         case "earlybird_damer":
-            return EARLYBIRD_DAMER
+            return settings["EARLYBIRD_DAMER"]
         case _:
             return 0
 
@@ -103,6 +114,18 @@ def get_top(raw_lst: pd.DataFrame, alle_vinnere: list,klasse: str) -> list:
 
     return winners["Navn"].tolist()
 
+def get_unique_filename(filepath: str) -> str:
+    """Generates a unique filename by appending a counter if the file already exists"""
+    base, ext = os.path.splitext(filepath)
+    candidate = filepath
+    counter = 1
+
+    while os.path.exists(candidate):
+        candidate = f"{base}_({counter}){ext}"
+        counter += 1
+
+    return candidate
+
 def filter_non_winners(lst: pd.DataFrame, alle_vinnere: list, klasse: str) -> pd.DataFrame:
     """Filters a dataframe based on category and are participants who have not reached the final day already"""
 
@@ -129,8 +152,9 @@ def filter_non_winners(lst: pd.DataFrame, alle_vinnere: list, klasse: str) -> pd
 
 def check_headers(table: pd.DataFrame) -> bool:
     """Checking if the tables headers have changed since last time"""
+    settings = load_settings()
 
-    expected_headers = HEADER_NAMES
+    expected_headers = settings["HEADER_NAMES"]
 
     missing = set(expected_headers) - set(table.columns)
     extra = set(table.columns) - set(expected_headers)
@@ -198,11 +222,12 @@ def print_loop(lst: list, full_table: pd.DataFrame, klasse: str):
         )
     print()
 
-def save_tables(main_tables: list[pd.DataFrame], alle_vinnere: list,earlybird_tables: list[pd.DataFrame], filename: str = "Finalister",header_index: int = 0,file_types: list[str] = ["excel"]):
+def save_tables(main_tables: list[pd.DataFrame], alle_vinnere: list,earlybird_tables: list[pd.DataFrame], filename: str = "Finalister",header_index: int = 0,file_types: list[str] = ["excel"]) -> str:
     """Saves the winners to a filetype, default excel"""
 
+    settings = load_settings()
     winners_rows = []
-    headers = HEADERS_STRINGS
+    headers = settings["HEADER_NAMES"]
 
     # Find every winner in the tables
     for i, processed_table in enumerate(alle_vinnere):
@@ -254,19 +279,21 @@ def save_tables(main_tables: list[pd.DataFrame], alle_vinnere: list,earlybird_ta
 
 
     # -------- Save Excel --------
-    if "excel" in file_types:
-        winners_df.to_excel(
-            f"{filename}.xlsx",
-            index=False
-        )
 
-        excel_format(f"{filename}.xlsx") #TODO: formating the excelfile
+    filepath = get_unique_filename(f"{filename}.xlsx")
 
-    return winners_df
+    winners_df.to_excel(
+        filepath,
+        index=False
+    )
+
+    excel_format(filepath) #TODO: formating the excelfile
+
+    return filepath
 
 def excel_format(filepath: str, bold_rows: list[int] = [], border_rows: list[int] = []): 
     """Formating the excel sheets with bold fonts, bottom borders and column width"""
-    wb = load_workbook(f"{filepath}.xlsx")
+    wb = load_workbook(f"{filepath}")
     ws = wb["Sheet1"]
 
     for row in bold_rows:
@@ -292,9 +319,4 @@ def excel_format(filepath: str, bold_rows: list[int] = [], border_rows: list[int
         ws.column_dimensions[column_letter].width = max_length + 2
 
 
-    wb.save(f"{filepath}.xlsx")
-
-
-    
-
-    
+    wb.save(f"{filepath}")
