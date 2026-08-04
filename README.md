@@ -25,7 +25,8 @@ This project processes tournament data from BowlingRes for the OppdalsTreffet bo
 - Exports leaderboard results to Excel files formatted for printing
 
 ## Additional Feature
-The project also includes a script that downloads the leaderboard once the earlybird period has ended. This allows organizers to track who qualifies as earlybirds and use that information when presenting the final-day leaderboard.
+- The project also includes a script that downloads the leaderboard once the earlybird period has ended. This allows organizers to track who qualifies as earlybirds and use that information when presenting the final-day leaderboard.
+- download_earlybird_start.bat and start.bat are scripts to activate the .venv environment and run the download earlybird scrip and the main.py (leaderboard building script) for quick use
 
 ## Output
 The program generates Excel files containing:
