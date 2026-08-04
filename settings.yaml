@@ -1,11 +1,17 @@
 DEFAULT_URL: "https://www.bowlingres.no/turneringer/2026/oppdalstreffet/report/segment/17433/xx3"
 
-# Filepaths
+PARTICIPANTS_URL: "https://www.bowlingres.no/turneringer/2026/oppdalstreffet/report/segment/17433/participants"
+
+# Filepaths with .xlsx extension for saving the tables
 EARLYBIRD_HERRER_FILEPATH: "Data/earlybird_herrer.xlsx"
 EARLYBIRD_DAMER_FILEPATH: "Data/earlybird_damer.xlsx"
+DELTAKERE_FILEPATH: "Data/deltakere.xlsx"
+
+# without .xlsx extension for saving the tables
 RESULTAT_FINALISTER_DAMER_HERRER: "Resultat/finalister_herrer_damer"
 RESULTAT_FINALISTER_16DELS_FINALISTER: "Resultat/finalister_veteran_u23_earlybird"
 RESULTAT_FINALISTER_FULL_LISTE: "Resultat/finalister_full_liste"
+
 
 # Player categories and the expected columnnames for the tables
 KLASSE_STRINGS:
