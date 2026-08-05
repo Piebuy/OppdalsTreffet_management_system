@@ -288,6 +288,9 @@ def save_tables(main_tables: list[pd.DataFrame], alle_vinnere: list,earlybird_ta
 
 def excel_format(filepath: str, bold_rows: list[int] = [], border_rows: list[int] = []): 
     """Formating the excel sheets with bold fonts, bottom borders and column width"""
+    if not file_exists(filepath):
+        return
+
     wb = load_workbook(f"{filepath}")
     ws = wb["Sheet1"]
 
@@ -464,6 +467,8 @@ def get_participant_from_excel(file_path: str) -> list[list[str,str,str]]: # typ
     Get the participant list from the Excel file.
     Returns a list of tuples containing (license number, name).
     """
+    if not file_exists(file_path):
+        return []
     workbook = load_workbook(filename=file_path)
     sheet = workbook.active
 
@@ -501,7 +506,7 @@ def get_unique_filename(filepath: str) -> str:
     counter = 1
 
     if os.path.exists(candidate):
-        option = input("\nA file already exist, do you want to overwrite it?(y/n): ")
+        option = input(f'\nThe file "{filepath}" already exist, do you want to overwrite it?(y/n): ')
         while option.lower() not in ["y","n"]:
             option = input("You have to write either y or n")
 
@@ -512,7 +517,16 @@ def get_unique_filename(filepath: str) -> str:
 
     return candidate
 
+def file_exists(file_path: str) -> bool:
+    """Check if the specified file exists."""
+    return os.path.exists(file_path)
+
+
 def get_classified_participants(file_path: str) -> list[list[str]]:
+
+    if not file_exists(file_path):
+        return []
+
     df = pd.read_excel(file_path, sheet_name="Sheet1", header=None, dtype=object)
     df = df.fillna('')                      # replace NaN with empty string
     df = df.reindex(columns=[0, 1, 2], fill_value='')  # ensure at least 3 columns

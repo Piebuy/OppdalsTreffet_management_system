@@ -1,7 +1,7 @@
 # OppdalsTreffet Final Placing
 
 ## Overview
-This project processes tournament data from BowlingRes for the OppdalsTreffet bowling tournament. Its purpose is to build the leaderboard and place participants into the correct classes based on the tournament rules.
+This project processes tournament data from BowlingRes for the OppdalsTreffet bowling tournament. Its purpose is to manage and or automate some of the manual work that has to be done by the tournament organizers.
 
 ## Tournament Rules Supported
 - Each participant plays a 3-series pool.
@@ -23,6 +23,7 @@ This project processes tournament data from BowlingRes for the OppdalsTreffet bo
 - Determines who qualifies for the final day and who advances through the 16th final
 - Applies tournament tiebreakers
 - Exports leaderboard results to Excel files formatted for printing
+- Classifying participants into age-groups through bowling.no database (user has to log into bowling.no account to use this feature)
 
 ## Additional Feature
 - The project also includes a script that downloads the leaderboard once the earlybird period has ended. This allows organizers to track who qualifies as earlybirds and use that information when presenting the final-day leaderboard.
@@ -33,6 +34,7 @@ The program generates Excel files containing:
 - Leaderboard results
 - Class-based placements
 - Print-ready formatting for tournament use
+- Participants and their age class
 
 ## Result from tournament 2026
 The results for the 2026 tournament is in the result folder.

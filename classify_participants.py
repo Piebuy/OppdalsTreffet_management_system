@@ -32,6 +32,9 @@ def main():
         
         
     print()
+    if new_list == []:
+        print("\nNo new participants")
+        return
     for i, participant in enumerate(new_list):
         print(f"Processing participant {i+1}/{len(new_list)}")
         licens_number = participant[0]

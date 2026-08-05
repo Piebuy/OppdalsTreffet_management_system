@@ -3,6 +3,8 @@ import sys
 from services import *
 
 #TODO: Change some of the var names to english
+#TODO: Check if excel files exist before trying to open them
+#TODO: Organize files into different directories
 
 def main():
     settings = load_settings()
@@ -18,6 +20,10 @@ def main():
 
     if not check_headers(table_herrer):
         sys.exit()
+
+    if not file_exists(settings["EARLYBIRD_HERRER_FILEPATH"]) or not file_exists(settings["EARLYBIRD_DAMER_FILEPATH"]):
+        print("There are missing earlybird data in the data folder")
+        return
 
     table_earlybird_herrer = pd.read_excel(settings["EARLYBIRD_HERRER_FILEPATH"])
     table_earlybird_herrer = fjern_uf(table_earlybird_herrer)
