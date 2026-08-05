@@ -26,7 +26,7 @@ def main():
     elif inp == "3":
         username = input("Enter username: ")
         if login(username):
-            delete_password(username)
+            delete_password(username.lower())
         else:
             print("Password deletion aborted due to failed login.")
     return False,None

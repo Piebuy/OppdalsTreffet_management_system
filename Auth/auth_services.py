@@ -1,17 +1,25 @@
 import keyring
 from keyring.errors import PasswordDeleteError
 import getpass
+from argon2 import PasswordHasher
 
 def store_password(username, password):
+
+    username = username.lower()
+
+    hashed_password = hash_password(password)
     keyring.set_password(
         "NBF",
-        username.lower(),
-        password
+        username,
+        hashed_password
     )
 
     print("Password stored")
 
 def delete_password(username):
+
+    username = username.lower()
+
     try:
         stored_password = keyring.get_password("NBF", username)
         if stored_password is None:
@@ -26,13 +34,24 @@ def delete_password(username):
     print("Password deleted")
 
 def login(username):
+
+    username = username.lower()
+
     entered_password = getpass.getpass("Enter password: ")
-    stored_password = keyring.get_password("NBF", username.lower())
+    stored_password = keyring.get_password("NBF", username)
+    ph = PasswordHasher()
 
-    if entered_password == stored_password:
-        print("\nAuthentication successful!")
+    try:
+        ph.verify(stored_password, entered_password) # type: ignore
+        print("\nAuthentiaction successful")
         return True
-    else:
-        print("\nInvalid username or password.")
+    except Exception:
+        print("Invalid username or password\n")
         return False
+    
 
+def hash_password(password):
+
+    ph = PasswordHasher()
+    hashed = ph.hash(password)
+    return hashed
