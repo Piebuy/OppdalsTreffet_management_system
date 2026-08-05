@@ -1,5 +1,5 @@
 import pandas as pd
-from services import *
+from Services.services import *
 
 def main():
     """Downloads the earlybird tables from the website and saves them in the Data folder"""

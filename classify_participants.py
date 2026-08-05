@@ -1,7 +1,7 @@
 from time import sleep, time
-from services import *
-from auth_services import *
-from authenticate import main as authenticate
+from Services.services import *
+from Auth.auth_services import *
+from Auth.authenticate import main as authenticate
 
 def main():
 
