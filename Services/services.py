@@ -451,10 +451,10 @@ def get_class(_date: datetime, year: int) -> str:
         return "P"       # Retired
     elif birth <= veteran_cutoff:
         return "V"       # Veteran
+    elif birth >= u23_cutoff and birth < junior_cutoff:
+            return "U-23"       # U-23
     elif birth <= senior_cutoff:
         return ""       # Senior
-    elif birth >= u23_cutoff and birth < junior_cutoff:
-        return "U-23"       # U-23
     elif birth >= junior_cutoff:
         return "Jr"       # Junior
     
@@ -505,7 +505,7 @@ def get_unique_filename(filepath: str) -> str:
     counter = 1
 
     if os.path.exists(candidate):
-        option = input(f'\nThe file "{filepath}" already exist, do you want to overwrite it?(y/n): ')
+        option = input(f'\nThe file "{filepath}" already exist, \ndo you want to overwrite it?(y/n): ')
         while option.lower() not in ["y","n"]:
             option = input("You have to write either y or n")
 

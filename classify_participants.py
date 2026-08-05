@@ -59,6 +59,9 @@ def main():
     result = classified_participants + new_list
     
     save_participants_to_excel(result, "Resultat/deltakere_kategorisert.xlsx")
+
+    if option == "2":
+        print("\nRember to manually change Jr players that are U-23 players")
         
 
 
