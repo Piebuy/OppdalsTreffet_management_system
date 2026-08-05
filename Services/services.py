@@ -15,7 +15,7 @@ from pathlib import Path
 
 # TODO: Make different types of services / utils files?
 
-def load_settings(filename="settings.yaml"):
+def load_settings(filename="../settings.yaml"):
     """Loads settings from a YAML file"""
     settings_path = Path(__file__).resolve().parent / filename
     with settings_path.open("r", encoding="utf-8") as settings_file:
@@ -375,7 +375,7 @@ def find_birthdate_line(page: str) -> tuple[datetime.date | None, str | None]: #
                 sys.exit(1)
             return (string_to_date(line), string_to_name((first_name, last_name)))
 
-def get_session(username: str) -> tuple[requests.Session, Response]:
+def get_session(username: str, p: str) -> tuple[requests.Session, Response]:
     """
     Get the response from the page.
     Returns the response object.
@@ -395,10 +395,7 @@ def get_session(username: str) -> tuple[requests.Session, Response]:
 
     loginid = soup.find("input", {"name": "loginid"})["value"] #type: ignore
 
-    password = keyring.get_password(
-        "NBF",
-        username
-    )
+    password = p
 
     # Step 2: Login
     payload = {

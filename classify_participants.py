@@ -18,17 +18,18 @@ def main():
 
 
     while not login:
-        login, username = authenticate()
+        login, username, p = authenticate()
+        print()
 
 
-    session,r = get_session(username) #type: ignore
-
+    session,r = get_session(username, p) #type: ignore
 
     option = update_options()
     
     if option == "2":
+        new_list = classified_participants + new_list
+        new_list.pop(0)
         classified_participants = []
-        new_list = participants
         
         
     print()

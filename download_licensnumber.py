@@ -26,7 +26,7 @@ def main():
             )
 
     excel_format(filepath_deltakere)
-    print("Tables saved in the Data folder")
+    print(f"\nTables saved in {filepath_deltakere}")
 
 if __name__=="__main__":
     main()

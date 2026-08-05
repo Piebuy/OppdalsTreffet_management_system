@@ -28,7 +28,7 @@ def main():
 
     excel_format(filepath_herrer)
     excel_format(filepath_damer)
-    print("Tables saved in the Data folder")
+    print(f"\nTables saved in {filepath_herrer} and {filepath_damer}")
 
 if __name__=="__main__":
     main()

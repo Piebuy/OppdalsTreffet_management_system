@@ -14,7 +14,7 @@ def store_password(username, password):
         hashed_password
     )
 
-    print("Password stored")
+    print("\nPassword stored")
 
 def delete_password(username):
 
@@ -23,15 +23,15 @@ def delete_password(username):
     try:
         stored_password = keyring.get_password("NBF", username)
         if stored_password is None:
-            print("No password found for the given username.")
+            print("\nNo password found for the given username.")
             return
         else:
             keyring.delete_password("NBF", username)
     except PasswordDeleteError:
-        print("Failed to delete password. Please check if the username is correct and try again.")
+        print("\nFailed to delete password. Please check if the username is correct and try again.")
         return
 
-    print("Password deleted")
+    print("\nPassword deleted")
 
 def login(username):
 
@@ -44,10 +44,10 @@ def login(username):
     try:
         ph.verify(stored_password, entered_password) # type: ignore
         print("\nAuthentiaction successful")
-        return True
+        return True, entered_password
     except Exception:
-        print("Invalid username or password\n")
-        return False
+        print("\nInvalid username or password\n")
+        return False, None
     
 
 def hash_password(password):

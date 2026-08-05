@@ -11,8 +11,9 @@ def main():
 
     if inp == "1":
         username = input("\nEnter username: ")
-        if login(username):
-            return True,username.lower()
+        login_bool, p = login(username)
+        if login_bool:
+            return True,username.lower(),p
         else:
             print("Login failed.")
     elif inp == "2":
@@ -26,7 +27,15 @@ def main():
     elif inp == "3":
         username = input("Enter username: ")
         if login(username):
-            delete_password(username.lower())
+            option = input("\nDo you really want to delete your password? (y/n): ")
+
+            while option.lower() not in ["y","n"]:
+                option = input("Please write either y or n: ")
+
+            if option == "y":
+                delete_password(username.lower())
+            else:
+                print('\nPassword was not deleted')
         else:
             print("Password deletion aborted due to failed login.")
-    return False,None
+    return False,None,None
