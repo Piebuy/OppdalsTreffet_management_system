@@ -224,7 +224,7 @@ def save_tables(main_tables: list[pd.DataFrame], alle_vinnere: list,earlybird_ta
 
     settings = load_settings()
     winners_rows = []
-    headers = settings["HEADER_NAMES"]
+    headers = settings["HEADERS_STRINGS"]
 
     # Find every winner in the tables
     for i, processed_table in enumerate(alle_vinnere):
