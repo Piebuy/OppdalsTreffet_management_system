@@ -49,47 +49,47 @@ EARLYBIRD_DAMER: 2
 
 # Headerstrings for printing
 HEADERS_STRINGS:
-    - "Herrer top 16"
-    - "Damer top 8"
-    - "Veteran Herrer top: 2"
-    - "Veteran Damer top: 1"
-    - "U23 Herrer top: 2"
-    - "U23 Damer top: 1"
-    - "Earlybird Herrer top: 4"
-    - "Earlybird Damer top: 2"
+    - "Herrer top: {TOP_HERRER}"
+    - "Damer top {TOP_DAMER}"
+    - "Veteran Herrer top: {VETERAN_HERRER}"
+    - "Veteran Damer top: {VETERAN_DAMER}"
+    - "U23 Herrer top: {U23_HERRER}"
+    - "U23 Damer top: {U23_DAMER}"
+    - "Earlybird Herrer top: {EARLYBIRD_HERRER}"
+    - "Earlybird Damer top: {EARLYBIRD_DAMER}"
 
 # Excel Format rows
 BOLD_ROWS_HERRER_DAMER:
     - 1
     - 3
-    - 21
-BORDER_ROWS_HERRER_DAMER:
-    - 7
+    - 21 # Top herre + 5
+BORDER_ROWS_HERRER_DAMER: 
+    - 7 # 3 + antall deltakere i hver seksjon (Feks. her er hver 4. deltaker 3+4 etc.)
     - 11
     - 15
     - 19
-    - 23
+    - 23 # + 2 + antall deltakere i hver seksjon for damer ( Feks. her er det hver 2. deltaker. 2+2 etc.)
     - 25
     - 27
     - 29
 BOLD_ROWS_16DELS:
     - 1
     - 3
-    - 7
-    - 10
-    - 14
-    - 17
-    - 23
+    - 7  # + Veteran herre + 2
+    - 10 # + Veteran dame + 2
+    - 14 # + U23 Herre + 2
+    - 17 # + U23 Dame + 2
+    - 23 # + Earlybird Herre + 2
 BOLD_ROWS_FULL_LIST:
     - 1
     - 3
-    - 21
-    - 31
-    - 35
-    - 38
-    - 42
-    - 45
-    - 51
+    - 21 # Top herre + 5
+    - 31 # + Top Dame + 2
+    - 35 # + Veteran herre + 2
+    - 38 # + Veteran dame + 2
+    - 42 # + U23 Herre + 2
+    - 45 # + U23 Dame + 2
+    - 51 # + Earlybird Herre + 2
 
 tiebreaker: |
     høyest score uten handicap

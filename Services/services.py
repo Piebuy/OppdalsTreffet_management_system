@@ -19,7 +19,12 @@ def load_settings(filename="../settings.yaml"):
     """Loads settings from a YAML file"""
     settings_path = Path(__file__).resolve().parent / filename
     with settings_path.open("r", encoding="utf-8") as settings_file:
-        return yaml.safe_load(settings_file)
+        settings = yaml.safe_load(settings_file)
+        
+    settings["HEADERS_STRINGS"] = [
+        s.format(**settings) for s in settings["HEADERS_STRINGS"]
+    ]
+    return settings
 
 def get_all_tables(url: str) -> list[pd.DataFrame]:
     """Get all tables from a specific url"""
